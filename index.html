@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mala dos EUA</title>
+<meta name="description" content="Produtos originais dos Estados Unidos por encomenda. Escolha, coloque no carrinho e envie o pedido pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE loja simples e simpática para conhecidos
+   IDEA etiqueta de bagagem e envelope de correio aéreo: o que vem na mala
+   PICTURE a vitrine: fotos dos produtos em cartões
+   COLOUR branco, tinta azul-marinho, faixa aérea vermelha e azul, verde para preço e WhatsApp
+   TYPE Barlow Condensed 700 + Barlow
+   LAYOUT topo fixo com carrinho, título e passos, filtros, grade; carrinho em gaveta lateral */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1626);--ink:light-dark(#14213d,#eef2fb);--soft:light-dark(#f1f4fa,#18223a);--line:light-dark(#d5dbe8,#2c3a5c);--mute:light-dark(#55607a,#a5b0cc);--red:light-dark(#d62839,#ff6b78);--blue:light-dark(#1b4fd8,#7fa2ff);--ok:light-dark(#0b7a43,#5ee0a0);--card:light-dark(#ffffff,#152039);--wa:#128c4a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:140px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+button{font-family:inherit;cursor:pointer}
+.stripe{height:10px;background:repeating-linear-gradient(-45deg,var(--red) 0 18px,var(--bg) 18px 30px,var(--blue) 30px 48px,var(--bg) 48px 60px)}
+.pad{padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.logo{font:700 26px/1 "Barlow Condensed",Impact,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.top .row{flex-wrap:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Barlow,sans-serif;text-decoration:none;white-space:nowrap}
+.pill.wa,.send{background:var(--wa);border-color:var(--wa);color:#fff}
+.pill svg{width:20px;height:20px;flex:none}
+#cartn{background:var(--red);color:#fff;border-radius:10px;min-width:20px;padding:0 6px;font-size:13px;line-height:20px;text-align:center}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;padding-block:clamp(20px,3vw,40px)}
+h1{font:700 clamp(38px,6vw,60px)/1 "Barlow Condensed",Impact,sans-serif;margin:0 0 10px;text-wrap:balance}
+.hero p{margin:0;max-width:56ch;color:var(--mute)}
+.how{display:grid;gap:6px;margin:0;padding:14px 16px;background:var(--soft);border-radius:10px;list-style:none;font-size:15px}
+.tools{display:grid;gap:10px;padding-block:12px;border-block:1px solid var(--line)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;min-height:44px;padding:8px 12px;width:100%}
+#q{flex:1 1 220px;width:auto}#sort{width:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.cats button{flex:none;font:500 15px Barlow,sans-serif;height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{padding-block:20px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{position:relative;display:grid;grid-template-rows:auto 1fr auto;background:var(--card);border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.card.on{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}
+.ph{aspect-ratio:1;background:#fff;display:grid;place-items:center;padding:10px}
+.ph img{max-width:100%;max-height:100%;object-fit:contain}
+.tag{position:absolute;top:8px;left:8px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px}
+.tx{padding:12px 12px 4px}
+.tx h2{font:600 16px/1.25 Barlow,sans-serif;margin:0 0 4px}
+.tx small,.sv{color:var(--mute);font-size:13px}
+.buy{padding:8px 12px 12px;display:grid;gap:8px}
+.pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pr b{font:700 30px/1 "Barlow Condensed",sans-serif;color:var(--ok);white-space:nowrap}
+.pr s{color:var(--mute);font-size:14px;white-space:nowrap}
+.qty{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;border:1.5px solid var(--ok);border-radius:8px;font-weight:600}
+.qty button{height:42px;border:0;background:none;color:var(--ok);font-size:22px;font-weight:600}
+.btn{font:600 16px Barlow,sans-serif;height:44px;border-radius:8px;border:0;background:var(--ink);color:var(--bg)}
+.btn:hover,.pill:hover,.send:hover{filter:brightness(1.12)}
+.empty{padding:40px 0;color:var(--mute)}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-block:24px 110px}
+footer a{color:var(--ink)}
+.float{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:5;height:52px;box-shadow:0 4px 14px rgb(0 0 0/.25)}
+#shade{position:fixed;inset:0;z-index:8;background:rgb(0 0 0/.45)}
+#cart{position:fixed;inset:0 0 0 auto;z-index:9;width:min(440px,100%);background:var(--bg);display:grid;grid-template-rows:auto 1fr auto;box-shadow:-8px 0 30px rgb(0 0 0/.25)}
+#cart header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+#cart h2{font:700 28px/1 "Barlow Condensed",sans-serif;margin:0}
+.x{width:44px;height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
+#items{overflow:auto;padding:4px 16px}
+.it{display:grid;grid-template-columns:60px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.it img{width:60px;height:60px;object-fit:contain;background:#fff;border-radius:8px}
+.it h3{font:600 15px/1.25 Barlow,sans-serif;margin:0 0 6px}
+.it .row{justify-content:space-between}
+.it .qty{grid-template-columns:38px 34px 38px;border-color:var(--line)}
+.it .qty button{height:36px;color:var(--ink)}
+.it b{white-space:nowrap}
+.rm{border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline;padding:6px 0}
+.sum{padding:14px 16px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line);display:grid;gap:10px;background:var(--soft)}
+.sum label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+.tot{display:flex;justify-content:space-between;align-items:baseline}
+.tot b{font:700 32px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.send{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:10px;border:0;font:600 17px Barlow,sans-serif;text-decoration:none}
+.send svg{width:22px;height:22px}
+.send[aria-disabled=true]{opacity:.5;pointer-events:none}
+[hidden]{display:none!important}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pr b{font-size:26px}.tx h2{font-size:15px}.top .wa span{display:none}.top .wa{padding:0 12px}}
+</style>
+</head>
+<body>
+<svg hidden><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.4-.2-2.6.7.7-2.5-.3-.4A8 8 0 0 1 12 4zm-3 3.6c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.300s1 2.700 1.200 2.900c.1.2 2 3.200 5 4.300 2.400.9 2.900.7 3.400.7.500-.1 1.700-.7 1.900-1.400.2-.7.2-1.200.2-1.400-.1-.1-.3-.2-.6-.4l-1.900-.9c-.3-.1-.5-.1-.7.100l-.9 1.100c-.1.2-.3.2-.6.1-.3-.2-1.200-.5-2.300-1.400-.8-.8-1.400-1.700-1.600-2-.1-.3 0-.4.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5L9.900 8c-.2-.4-.4-.4-.6-.4z"/></symbol><symbol id="bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 8h14l-1 12H6L5 8zm4 0V6a3 3 0 0 1 6 0v2"/></symbol></svg>
+<div class="stripe"></div>
+<div class="top pad"><div class="wrap">
+  <a class="logo" href="#">Mala dos EUA</a>
+  <div class="row">
+    <a class="pill wa" data-wa target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#wa"/></svg><span>WhatsApp</span></a>
+    <button class="pill" id="open" type="button"><svg><use href="#bag"/></svg>Carrinho <span id="cartn">0</span></button>
+  </div>
+</div></div>
+<header class="pad"><div class="wrap hero">
+  <div>
+    <h1>Importados dos EUA, direto da mala</h1>
+    <p>Estou indo para os Estados Unidos e trago o que você escolher aqui. Produtos originais, comprados lá, por menos do que custam no Mercado Livre.</p>
+  </div>
+  <ol class="how">
+    <li><b>1.</b> Toque em “Adicionar” nos produtos que quiser.</li>
+    <li><b>2.</b> Abra o carrinho e confira quantidades e total.</li>
+    <li><b>3.</b> Envie o pedido pelo WhatsApp e combinamos pagamento e entrega.</li>
+  </ol>
+</div></header>
+<div class="pad"><div class="wrap tools">
+  <div class="row">
+    <input id="q" type="search" placeholder="Buscar produto ou marca" aria-label="Buscar produto">
+    <select id="sort" aria-label="Ordenar">
+      <option value="v">Mais vendidos</option><option value="pa">Menor preço</option><option value="pd">Maior preço</option><option value="s">Maior economia</option>
+    </select>
+  </div>
+  <div class="cats" id="cats"></div>
+</div></div>
+<main class="pad"><div class="wrap">
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Nenhum produto encontrado com essa busca.</p>
+</div></main>
+<footer class="pad"><div class="wrap">
+  <p>Preços em reais. O valor riscado é o preço do mesmo produto no Mercado Livre em dezembro de 2026. Encomendas sujeitas à disponibilidade nas lojas dos EUA e ao espaço na mala.</p>
+  <p>Quer algo que não está na lista? <a data-wa target="_blank" rel="noopener">Chame no WhatsApp (31) 98460-1095</a>.</p>
+</div></footer>
+<a class="pill wa float" data-wa target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Falar comigo</a>
+<div id="shade" hidden></div>
+<aside id="cart" hidden aria-label="Carrinho">
+  <header><h2>Seu carrinho</h2><button class="x" id="close" type="button" aria-label="Fechar carrinho">✕</button></header>
+  <div id="items"></div>
+  <div class="sum">
+    <label for="nome">Seu nome<input id="nome" type="text" autocomplete="name" placeholder="Para eu saber quem está pedindo"></label>
+    <label for="obs">Observação (opcional)<textarea id="obs" rows="2" placeholder="Cor, sabor, prazo, outro produto que você quer"></textarea></label>
+    <div class="tot"><span id="cnt">Carrinho vazio</span><b id="tot">R$ 0,00</b></div>
+    <a class="send" id="send" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Enviar pedido pelo WhatsApp</a>
+    <button class="rm" id="clr" type="button">Esvaziar carrinho</button>
+  </div>
+</aside>
+<script>
+{
+const D=[{"id": 1, "n": "Sun In Lemon Fresh clareador de cabelos 138 ml", "c": "Cabelo", "v": 500, "ml": 123.9, "p": 104.9, "img": "img/p01.webp"}, {"id": 2, "n": "Miss Mouth's Messy Eater removedor de manchas 118 ml", "c": "Casa e roupa", "v": 500, "ml": 149.0, "p": 126.9, "img": "img/p02.webp"}, {"id": 3, "n": "L'Oréal Elvive 8 Second Wonder Water lamelar 200 ml", "c": "Cabelo", "v": 100, "ml": 167.9, "p": 142.9, "img": "img/p03.webp"}, {"id": 4, "n": "Escova elétrica infantil Oral-B Homem-Aranha", "c": "Criança e bebê", "v": 500, "ml": 132.0, "p": 111.9, "img": "img/p04.webp"}, {"id": 5, "n": "Biotène pastilhas para boca seca 27 un", "c": "Higiene bucal", "v": 1000, "ml": 144.9, "p": 122.9, "img": "img/p05.webp"}, {"id": 6, "n": "Colgate Wisp Max Fresh mini escovas 24 un", "c": "Higiene bucal", "v": 1000, "ml": 119.9, "p": 101.9, "img": "img/p06.webp"}, {"id": 7, "n": "Coffee Mate Original creme para café 24 sachês", "c": "Comidas", "v": 1000, "ml": 119.5, "p": 101.9, "img": "img/p07.webp"}, {"id": 8, "n": "M&M's Peanut Butter Sharing Size 255 g", "c": "Comidas", "v": 500, "ml": 129.0, "p": 109.9, "img": "img/p08.webp"}, {"id": 9, "n": "Tide To Go caneta tira-manchas 1 un", "c": "Casa e roupa", "v": 500, "ml": 79.9, "p": 67.9, "img": "img/p09.webp"}, {"id": 10, "n": "Crayola Ultra-Clean canetinhas laváveis ponta fina 10 cores", "c": "Criança e bebê", "v": 25, "ml": 99.9, "p": 84.9, "img": "img/p10.webp"}, {"id": 11, "n": "Coffee Mate French Vanilla creme para café 24 sachês", "c": "Comidas", "v": 1000, "ml": 129.0, "p": 109.9, "img": "img/p11.webp"}, {"id": 12, "n": "O'Keeffe's Healthy Feet creme para pés rachados 91 g", "c": "Pele e beleza", "v": 1000, "ml": 125.9, "p": 106.9, "img": "img/p12.webp"}, {"id": 13, "n": "L'Oréal Elvive Hyaluron Wonder Water 8 Second 200 ml", "c": "Cabelo", "v": 100, "ml": 162.0, "p": 137.9, "img": "img/p13.webp"}, {"id": 14, "n": "Downy Wrinkle Releaser desamassa-roupas 90 ml", "c": "Casa e roupa", "v": 100, "ml": 72.9, "p": 61.9, "img": "img/p14.webp"}, {"id": 15, "n": "Got2b Ultra Glued gel para cabelos 170 g", "c": "Cabelo", "v": 500, "ml": 167.9, "p": 142.9, "img": "img/p15.webp"}, {"id": 16, "n": "Beauty of Joseon Revive Eye Serum ginseng + retinal 30 ml", "c": "Pele e beleza", "v": 500, "ml": 159.0, "p": 147.9, "img": "img/p16.webp"}, {"id": 17, "n": "Neutrogena lenços removedores de maquiagem individuais 20 un", "c": "Pele e beleza", "v": 1000, "ml": 149.9, "p": 126.9, "img": "img/p17.webp"}, {"id": 18, "n": "Escova elétrica infantil Firefly Hot Wheels", "c": "Criança e bebê", "v": 25, "ml": 127.0, "p": 107.9, "img": "img/p18.webp"}, {"id": 19, "n": "Banana Boat protetor labial FPS 45 4,25 g", "c": "Pele e beleza", "v": 1000, "ml": 52.0, "p": 43.9, "img": "img/p19.webp"}, {"id": 20, "n": "Mielle Rosemary Mint óleo fortalecedor capilar 59 ml", "c": "Cabelo", "v": 100, "ml": 123.0, "p": 104.9, "img": "img/p20.webp"}, {"id": 21, "n": "Great Value filtros de papel para café basket 200 un", "c": "Casa e roupa", "v": 25, "ml": 98.0, "p": 82.9, "img": "img/p21.webp"}, {"id": 22, "n": "Lactaid Fast Act mastigável baunilha 32 un", "c": "Saúde", "v": 100, "ml": 182.0, "p": 154.9, "img": "img/p22.webp"}, {"id": 23, "n": "Flintstones multivitamínico infantil 180 gomas", "c": "Saúde", "v": 500, "ml": 287.0, "p": 243.9, "img": "img/p23.webp"}, {"id": 24, "n": "Kit 3 Downy Wrinkle Releaser desamassa-roupas 90 ml", "c": "Casa e roupa", "v": 100, "ml": 179.0, "p": 151.9, "img": "img/p24.webp"}, {"id": 25, "n": "Banana Boat Kids Sport protetor solar spray FPS 50+ 170 g", "c": "Criança e bebê", "v": 500, "ml": 149.9, "p": 126.9, "img": "img/p25.webp"}, {"id": 26, "n": "Crest Complete + Scope Outlast creme dental 153 g", "c": "Higiene bucal", "v": 100, "ml": 79.0, "p": 66.9, "img": "img/p26.webp"}, {"id": 27, "n": "Escova elétrica infantil Colgate Bluey extra macia", "c": "Criança e bebê", "v": 100, "ml": 109.9, "p": 92.9, "img": "img/p27.webp"}, {"id": 28, "n": "Crayola canetinhas traço grosso 10 cores", "c": "Criança e bebê", "v": 100, "ml": 59.9, "p": 50.9, "img": "img/p28.webp"}, {"id": 29, "n": "Listerine PocketPaks Cool Mint 72 tiras (3 x 24)", "c": "Higiene bucal", "v": 500, "ml": 139.9, "p": 118.9, "img": "img/p29.webp"}, {"id": 30, "n": "Got2b Glued Wax Stick 50 g", "c": "Cabelo", "v": 50, "ml": 136.9, "p": 115.9, "img": "img/p30.webp"}, {"id": 31, "n": "Listerine PocketMist spray Cool Mint 2 un", "c": "Higiene bucal", "v": 1000, "ml": 137.9, "p": 116.9, "img": "img/p31.webp"}, {"id": 32, "n": "Spring Valley Glucosamina + Condroitina Triple Strength 340 un", "c": "Saúde", "v": 1000, "ml": 508.0, "p": 431.9, "img": "img/p32.webp"}, {"id": 33, "n": "Johnson's Vapor Bath sabonete líquido descongestionante", "c": "Criança e bebê", "v": 500, "ml": 159.9, "p": 135.9, "img": "img/p33.webp"}, {"id": 34, "n": "Crest 3D White Deep Stain Remover creme dental 87 g", "c": "Higiene bucal", "v": 25, "ml": 189.0, "p": 160.9, "img": "img/p34.webp"}, {"id": 35, "n": "O'Keeffe's Working Hands creme para mãos secas 76 g", "c": "Pele e beleza", "v": 100, "ml": 119.0, "p": 100.9, "img": "img/p35.webp"}, {"id": 36, "n": "Frida Baby Windi alívio de gases e cólicas 10 un", "c": "Criança e bebê", "v": 1000, "ml": 200.0, "p": 169.9, "img": "img/p36.webp"}, {"id": 37, "n": "Meguiar's Gold Class cera de carnaúba em pasta 311 g", "c": "Casa e roupa", "v": 1000, "ml": 239.0, "p": 202.9, "img": "img/p37.webp"}, {"id": 38, "n": "Biotène creme dental boca seca menta 121,9 g", "c": "Higiene bucal", "v": 50, "ml": 123.0, "p": 104.9, "img": "img/p38.webp"}, {"id": 39, "n": "Secret Waterlily desodorante sem alumínio 68 g", "c": "Pele e beleza", "v": 100, "ml": 154.0, "p": 130.9, "img": "img/p39.webp"}, {"id": 40, "n": "Nordic Naturals Ultimate Omega 2X limão 60 cápsulas", "c": "Saúde", "v": 100, "ml": 509.9, "p": 432.9, "img": "img/p40.webp"}, {"id": 41, "n": "L'Oréal Magic Skin Beautifier BB Cream 30 ml", "c": "Pele e beleza", "v": 100, "ml": 163.9, "p": 138.9, "img": "img/p41.webp"}, {"id": 42, "n": "Medicube Triple Collagen Serum 4.0 55 ml", "c": "Pele e beleza", "v": 100, "ml": 125.0, "p": 115.9, "img": "img/p42.webp"}, {"id": 43, "n": "Got2b Glued Spiking Glue resistente à água 35 g", "c": "Cabelo", "v": 25, "ml": 215.0, "p": 182.9, "img": "img/p43.webp"}, {"id": 44, "n": "Sun Bum Kids protetor solar mineral em bastão FPS 50", "c": "Criança e bebê", "v": 100, "ml": 172.0, "p": 145.9, "img": "img/p44.webp"}, {"id": 45, "n": "Speed Stick Fresh desodorante 51 g", "c": "Pele e beleza", "v": 100, "ml": 79.9, "p": 67.9, "img": "img/p45.webp"}, {"id": 46, "n": "Crayola Washable canetinhas laváveis 10 un", "c": "Criança e bebê", "v": 50, "ml": 99.0, "p": 83.9, "img": "img/p46.webp"}, {"id": 47, "n": "Tide To Go caneta tira-manchas kit 3 un", "c": "Casa e roupa", "v": 100, "ml": 129.9, "p": 109.9, "img": "img/p47.webp"}, {"id": 48, "n": "Downy Unstopables Unlimited N°26 Rose perfumador de roupas", "c": "Casa e roupa", "v": 100, "ml": 149.9, "p": 126.9, "img": "img/p48.webp"}, {"id": 49, "n": "Crest Cavity Protection creme dental 161 g (pacote)", "c": "Higiene bucal", "v": 25, "ml": 154.9, "p": 131.9, "img": "img/p49.webp"}, {"id": 50, "n": "Bounce lenços amaciantes para secadora 160 folhas", "c": "Casa e roupa", "v": 1000, "ml": 188.0, "p": 159.9, "img": "img/p50.webp"}];
+const FONE='5531984601095';
+const $=id=>document.getElementById(id);
+const R=v=>'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const wa=t=>'https://wa.me/'+FONE+'?text='+encodeURIComponent(t);
+let cart={},cat='Todos';
+try{cart=JSON.parse(localStorage.getItem('mala-carrinho')||'{}')||{};$('nome').value=localStorage.getItem('mala-nome')||''}catch(e){}
+for(const k in cart)if(!D.some(d=>d.id==k))delete cart[k];
+const save=()=>{try{localStorage.setItem('mala-carrinho',JSON.stringify(cart));localStorage.setItem('mala-nome',$('nome').value)}catch(e){}};
+const cats=['Todos',...new Set(D.map(d=>d.c))];
+const qtyBox=(d,n)=>`<div class="qty"><button type="button" data-a="-" data-id="${d.id}" aria-label="Diminuir">−</button><span>${n}</span><button type="button" data-a="+" data-id="${d.id}" aria-label="Aumentar">+</button></div>`;
+const drawCats=()=>{$('cats').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('')};
+const draw=()=>{
+  const q=norm($('q').value.trim()),s=$('sort').value;
+  const L=D.filter(d=>(cat==='Todos'||d.c===cat)&&(!q||norm(d.n+' '+d.c).includes(q)));
+  L.sort((a,b)=>s==='pa'?a.p-b.p:s==='pd'?b.p-a.p:s==='s'?(b.ml-b.p)-(a.ml-a.p):b.v-a.v||a.id-b.id);
+  $('empty').hidden=L.length>0;
+  $('grid').innerHTML=L.map(d=>{const n=cart[d.id]||0;return `<article class="card${n?' on':''}">
+<div class="ph"><img src="${d.img}" alt="${d.n}" loading="lazy" width="300" height="300"></div>${d.v>=1000?'<span class="tag">Campeão de vendas</span>':''}
+<div class="tx"><h2>${d.n}</h2><small>${d.c}</small></div>
+<div class="buy"><div class="pr"><b>${R(d.p)}</b><s>${R(d.ml)}</s></div><div class="sv">Você economiza ${R(d.ml-d.p)}</div>
+${n?qtyBox(d,n+' no carrinho'):`<button class="btn" type="button" data-a="+" data-id="${d.id}">Adicionar</button>`}</div></article>`}).join('');
+};
+const chosen=()=>D.filter(d=>cart[d.id]);
+const total=()=>D.reduce((t,d)=>t+(cart[d.id]||0)*d.p,0);
+const msg=()=>{const nome=$('nome').value.trim(),obs=$('obs').value.trim();
+  return 'Olá! Quero fazer um pedido na Mala dos EUA'+(nome?' (sou '+nome+')':'')+':\n\n'+chosen().map(d=>`• ${cart[d.id]}x ${d.n} — ${R(d.p*cart[d.id])}`).join('\n')+'\n\nTotal: '+R(total())+(obs?'\n\nObservação: '+obs:'')};
+const drawCart=()=>{const C=chosen(),n=C.reduce((a,d)=>a+cart[d.id],0);
+  $('cartn').textContent=n;$('cnt').textContent=n?`${n} ${n>1?'itens':'item'}`:'Carrinho vazio';$('tot').textContent=R(total());
+  $('items').innerHTML=C.length?C.map(d=>`<div class="it"><img src="${d.img}" alt=""><div><h3>${d.n}</h3><div class="row">${qtyBox(d,cart[d.id])}<b>${R(d.p*cart[d.id])}</b></div><button class="rm" type="button" data-a="x" data-id="${d.id}">Remover</button></div></div>`).join(''):'<p class="empty">Seu carrinho está vazio. Adicione produtos da vitrine para montar o pedido.</p>';
+  const s=$('send');s.setAttribute('aria-disabled',!n);if(n)s.href=wa(msg());else s.removeAttribute('href');$('clr').hidden=!n};
+const act=e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=b.dataset.id,a=b.dataset.a;
+  cart[id]=a==='x'?0:(cart[id]||0)+(a==='+'?1:-1);if(cart[id]<=0)delete cart[id];save();draw();drawCart()};
+const show=on=>{$('cart').hidden=$('shade').hidden=!on;document.body.style.overflow=on?'hidden':''};
+$('grid').addEventListener('click',act);$('items').addEventListener('click',act);
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;drawCats();draw()});
+$('q').addEventListener('input',draw);$('sort').addEventListener('change',draw);
+$('nome').addEventListener('input',()=>{save();drawCart()});$('obs').addEventListener('input',drawCart);
+$('open').addEventListener('click',()=>show(true));$('close').addEventListener('click',()=>show(false));$('shade').addEventListener('click',()=>show(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')show(false)});
+$('clr').addEventListener('click',()=>{cart={};save();draw();drawCart()});
+for(const a of document.querySelectorAll('[data-wa]'))a.href=wa('Olá! Vi a Mala dos EUA e queria tirar uma dúvida.');
+drawCats();draw();drawCart();
+}
+</script>
+</body>
+</html>
